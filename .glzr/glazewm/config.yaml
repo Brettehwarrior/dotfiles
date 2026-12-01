@@ -178,6 +178,14 @@ keybindings:
     bindings: ['LWin+up']
   - commands: ['focus --direction down']
     bindings: ['LWin+down']
+  - commands: ['focus --direction left']
+    bindings: ['LWin+h']
+  - commands: ['focus --direction right']
+    bindings: ['LWin+l']
+  - commands: ['focus --direction up']
+    bindings: ['LWin+k']
+  - commands: ['focus --direction down']
+    bindings: ['LWin+j']
 
   # Move focused window in a given direction.
   - commands: ['move --direction left']

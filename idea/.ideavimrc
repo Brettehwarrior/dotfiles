@@ -1,0 +1,78 @@
+" .ideavimrc is a configuration file for IdeaVim plugin. It uses
+"   the same commands as the original .vimrc configuration.
+" You can find a list of commands here: https://jb.gg/h38q75
+" Find more examples here: https://jb.gg/share-ideavimrc
+
+
+"" -- Suggested options --
+" Show a few lines of context around the cursor. Note that this makes the
+" text scroll if you mouse-click near the start or end of the window.
+set scrolloff=10
+
+" Do incremental searching.
+set incsearch
+
+" Don't use Ex mode, use Q for formatting.
+map Q gq
+
+" --- Enable IdeaVim plugins https://jb.gg/ideavim-plugins
+set commentary
+set surround
+set youcompleteme
+" set peekaboo
+
+" Highlight copied text
+Plug 'machakann/vim-highlightedyank'
+" Commentary plugin
+Plug 'tpope/vim-commentary'
+
+
+"" -- Map IDE actions to IdeaVim -- https://jb.gg/abva4t
+"" Map \r to the Reformat Code action
+"map \r <Action>(ReformatCode)
+set ignorecase
+set smartcase
+set relativenumber
+nnoremap <C-S-r> <C-r>
+
+nnoremap <SPACE> <Nop>
+let mapleader=" "
+
+"" Copy/paste using OS clipboard
+map <leader>y "+y
+map <leader>d "+d
+map <leader>p "+p
+
+"" Paste in insert mode
+inoremap <C-v> <C-o>gP
+inoremap <C-S-v> <C-o>"+gP
+
+"" Debugging actions 
+map <leader>d <Action>(Debug)
+map <leader>b <Action>(ToggleLineBreakpoint)
+
+"" Search actions
+map <leader>m <Action>(FileStructurePopup)
+map <leader>g <Action>(SearchEverywhere)
+map <leader>f <Action>(RecentFiles)
+
+map <leader>e <Action>(ReSharperGotoNextErrorInSolution)
+
+"" Comment line(s) (Not working)
+nnoremap <leader>/ gcc
+xnoremap <leader>/ gc
+
+"" Add empty newlines
+nnoremap <CR> mzo<Esc>`z
+nnoremap <S-CR> mzO<Esc>`z
+
+"" Sensible redo
+map U <C-r>
+
+"" Move in insert mode
+inoremap <C-j> <C-o>j
+inoremap <C-k> <C-o>k
+inoremap <C-h> <C-o>h
+inoremap <C-l> <C-o>l
+inoremap <C-S-h> <C-o>b
+inoremap <C-S-l> <C-o>w
