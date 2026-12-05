@@ -35,6 +35,8 @@ vim.keymap.set("n", "<S-CR>", "mzO<Esc>`z", { desc = "Add new line below current
 vim.keymap.set("n", "<leader>e", function() vim.diagnostic.jump({count=1, float=true, severity=vim.diagnostic.severity.ERROR, }) end, { desc = "Next diagnostic", })
 vim.keymap.set("n", "<leader>E", function() vim.diagnostic.jump({count=1, float=true, }) end, { desc = "Next diagnostic", })
 
+-- Code editing
+
 --------------------------- PLUGINS --------------------------- 
 
 local function setup_bullets()
@@ -169,10 +171,39 @@ local function setup_picker()
     keymaps()
 end
 
+local function setup_tab_bars()
+    vim.pack.add({
+        "https://github.com/nvim-tree/nvim-web-devicons",
+        "https://github.com/neovim-idea/switcher-nvim",
+    })
+    require("switcher-nvim").setup({
+      --[[General]]
+      traverse_forwards = {
+        mode = { "n", "i" },
+        lhs = "H",
+        opts = { noremap = true, desc = "Traverse Open Buffers from most recently accessed first" },
+      },
+      traverse_backwards = {
+        mode = { "n", "i" },
+        lhs = "L",
+        opts = { noremap = true, desc = "Traverse Open Buffers from least recently accessed first" },
+      },
+      --[[Selection]]
+      selection = {
+        timeout_ms = 300,
+        icon_margin_left = "", -- or "[", "<<<" ... any string, really :) 
+        icon_margin_right  = "", -- or "]", ">>>" ...
+        chevron = "", -- or "󰅂" , "󱞩", "-->" ...
+      },
+      --[[Borders]]
+      borders = { "─", "│", "─", "│", "╭", "╮", "╯", "╰" }, -- or { "═", "║", "═", "║", "╔", "╗", "╝", "╚" }
+    })
+end
+
 setup_lsp()
 require("godot")
 setup_bullets()
 setup_autocomplete()
 setup_treesitter()
 setup_picker()
-
+setup_tab_bars()
