@@ -84,7 +84,7 @@ local function setup_lsp() -- https://github.com/shamone03/.dotfiles
     vim.lsp.inlay_hint.enable()
 end
 
-local function setup_autocomplete() 
+local function setup_autocomplete()
     vim.pack.add({
         "https://github.com/saghen/blink.cmp",
         "https://github.com/saghen/blink.lib",
@@ -104,8 +104,75 @@ local function setup_autocomplete()
     })
 end
 
+local function setup_treesitter()
+    vim.pack.add({
+        "https://github.com/nvim-treesitter/nvim-treesitter",
+    })
+
+    require("nvim-treesitter").setup({
+        auto_install = true, -- autoinstall languages that are not installed yet
+    })
+end
+
+local function setup_picker()
+    vim.pack.add({
+        "https://github.com/nvim-lua/plenary.nvim",
+        "https://github.com/nvim-telescope/telescope.nvim",
+        "https://github.com/nvim-telescope/telescope-ui-select.nvim",
+    })
+    local picker = require("telescope")
+    local actions = require("telescope.actions")
+    picker.setup({
+        pickers = {
+            colorscheme = {
+                enable_preview = true,
+                ignore_builtins = true,
+            },
+        },
+        defaults = {
+            sorting_strategy = "ascending",
+            layout_config = {
+                prompt_position = "top",
+            },
+            mappings = {
+                i = {
+                    ["<C-Down>"] = actions.cycle_history_next,
+                    ["<C-Up>"] = actions.cycle_history_prev,
+                },
+            },
+        },
+        extensions = {
+            ["ui-select"] = {
+                -- Pass layout overrides directly into the dropdown theme generator
+                require("telescope.themes").get_dropdown({
+                    layout_config = {
+                        -- 0.8 means 80% of the screen width. You can also use an absolute character count like 80.
+                        width = 0.3,
+                        height = 0.2,
+                    },
+                }),
+            },
+        },
+    })
+    picker.load_extension("ui-select")
+
+    local function keymaps()
+        local telescope = require("telescope.builtin")
+        vim.keymap.set("n", "<leader><space>", telescope.find_files, { desc = "Search files" })
+        vim.keymap.set("n", "<leader>/", telescope.live_grep, { desc = "Search project" })
+        vim.keymap.set("n", "<leader>ss", telescope.lsp_document_symbols, { desc = "Search buffer symbols" })
+        vim.keymap.set("n", "<leader>sS", telescope.lsp_workspace_symbols, { desc = "Search workspace symbols" })
+        vim.keymap.set("n", "<leader>sd", telescope.diagnostics, { desc = "Search diagnostics" })
+        vim.keymap.set("n", "<leader>up", telescope.colorscheme, { desc = "Pick theme" })
+    end
+
+    keymaps()
+end
+
 setup_lsp()
 require("godot")
 setup_bullets()
 setup_autocomplete()
+setup_treesitter()
+setup_picker()
 
