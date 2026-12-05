@@ -31,6 +31,9 @@ vim.keymap.set("i", "<C-S-V>", "<C-O>\"+P", { desc = "Paste from clipboard", })
 vim.keymap.set("n", "<CR>", "mzo<Esc>`z", { desc = "Add new line below current line", })
 vim.keymap.set("n", "<S-CR>", "mzO<Esc>`z", { desc = "Add new line below current line", })
 
+-- Code navigation
+vim.keymap.set("n", "<leader>e", function() vim.diagnostic.jump({count=1, float=true, severity=vim.diagnostic.severity.ERROR, }) end, { desc = "Next diagnostic", })
+vim.keymap.set("n", "<leader>E", function() vim.diagnostic.jump({count=1, float=true, }) end, { desc = "Next diagnostic", })
 
 --------------------------- PLUGINS --------------------------- 
 
@@ -38,6 +41,7 @@ local function setup_bullets()
     vim.pack.add({"https://github.com/bullets-vim/bullets.nvim"})
     require("bullets").setup({})
 end
+
 
 local function setup_lsp() -- https://github.com/shamone03/.dotfiles
     vim.pack.add({
@@ -80,6 +84,28 @@ local function setup_lsp() -- https://github.com/shamone03/.dotfiles
     vim.lsp.inlay_hint.enable()
 end
 
+local function setup_autocomplete() 
+    vim.pack.add({
+        "https://github.com/saghen/blink.cmp",
+        "https://github.com/saghen/blink.lib",
+    })
+    require("blink.cmp").setup({
+      fuzzy = {
+        implementation = "lua",
+      },
+      completion = {
+        documentation = {
+          auto_show = true,
+        },
+      },
+      keymap = {
+        preset = "super-tab",
+      },
+    })
+end
+
 setup_lsp()
+require("godot")
 setup_bullets()
+setup_autocomplete()
 
