@@ -13,17 +13,64 @@ vim.opt.shiftwidth = 4   -- Number of spaces inserted when indenting
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
-
-require("config.lazy")
-
 --------------------------- MAPPINGS --------------------------- 
--- Insert mode pleasantries
-vim.keymap.set("i", "<C-BS>", "<C-w>", { desc = "Delete previous word", })
-vim.keymap.set("i", "<C-Z>", "<C-O>u", { desc = "Undo", })
-
--- Enter/Shift-Enter to add lines in normal mode
-vim.keymap.set("n", "<CRT>", "mzo<Esc>`z", { desc = "Add new line below current line", })
 
 -- System copy/paste
 vim.keymap.set("n", "<leader>y", "\"+y", { desc = "Copy to system clipboard", })
 vim.keymap.set("n", "<leader>p", "\"+p", { desc = "Paste from system clipboard", })
+vim.keymap.set("n", "U", "<C-R>", { desc = "Normal redo", })
+
+-- Insert mode pleasantries
+vim.keymap.set("i", "<C-BS>", "<C-w>", { desc = "Delete previous word", })
+vim.keymap.set("i", "<C-Z>", "<C-O>u", { desc = "Undo", })
+vim.keymap.set("i", "<C-S-Z>", "<C-O><C-R>", { desc = "Redo", })
+
+-- Enter/Shift-Enter to add lines in normal mode
+vim.keymap.set("n", "<CR>", "mzo<Esc>`z", { desc = "Add new line below current line", })
+vim.keymap.set("n", "<S-CR>", "mzO<Esc>`z", { desc = "Add new line below current line", })
+
+
+--------------------------- PLUGINS --------------------------- 
+
+local function setup_bullets()
+    vim.pack.add({"https://github.com/bullets-vim/bullets.nvim"})
+    require("bullets").setup({})
+end
+
+local function setup_lsp() -- https://github.com/shamone03/.dotfiles
+    vim.pack.add({
+        "https://github.com/mason-org/mason.nvim",           -- install lang servers
+        "https://github.com/mason-org/mason-lspconfig.nvim", -- auto enable lang servers with configs
+        "https://github.com/neovim/nvim-lspconfig",
+    })
+    require("mason").setup()
+    require("mason-lspconfig").setup({
+        ensure_installed = { "lua_ls", "marksman" },
+    })
+
+    local pack_path = vim.fn.stdpath("data") .. "/site/pack"
+
+    require("vim.lsp").config("lua_ls", {
+        settings = {
+            Lua = {
+                runtime = {
+                    version = "LuaJIT",
+                },
+                workspace = {
+                    checkThirdParty = false,
+                    library = {
+                        vim.env.VIMRUNTIME,
+                        pack_path, -- points to native pack plugins directory
+                    },
+                },
+            },
+        },
+    })
+
+    vim.lsp.on_type_formatting.enable()
+    vim.lsp.inlay_hint.enable()
+end
+
+setup_lsp()
+setup_bullets()
+
