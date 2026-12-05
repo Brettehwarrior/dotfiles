@@ -16,14 +16,16 @@ vim.g.maplocalleader = " "
 --------------------------- MAPPINGS --------------------------- 
 
 -- System copy/paste
-vim.keymap.set("n", "<leader>y", "\"+y", { desc = "Copy to system clipboard", })
-vim.keymap.set("n", "<leader>p", "\"+p", { desc = "Paste from system clipboard", })
-vim.keymap.set("n", "U", "<C-R>", { desc = "Normal redo", })
+vim.keymap.set({"n", "v"}, "<leader>y", "\"+y", { desc = "Copy to system clipboard", })
+vim.keymap.set({"n", "v"}, "<leader>p", "\"+p", { desc = "Paste from system clipboard", })
+vim.keymap.set({"n", "v"}, "U", "<C-R>", { desc = "Normal redo", })
 
 -- Insert mode pleasantries
 vim.keymap.set("i", "<C-BS>", "<C-w>", { desc = "Delete previous word", })
 vim.keymap.set("i", "<C-Z>", "<C-O>u", { desc = "Undo", })
 vim.keymap.set("i", "<C-S-Z>", "<C-O><C-R>", { desc = "Redo", })
+vim.keymap.set("i", "<C-V>", "<C-O>P", { desc = "Paste", })
+vim.keymap.set("i", "<C-S-V>", "<C-O>\"+P", { desc = "Paste from clipboard", })
 
 -- Enter/Shift-Enter to add lines in normal mode
 vim.keymap.set("n", "<CR>", "mzo<Esc>`z", { desc = "Add new line below current line", })
@@ -42,8 +44,15 @@ local function setup_lsp() -- https://github.com/shamone03/.dotfiles
         "https://github.com/mason-org/mason.nvim",           -- install lang servers
         "https://github.com/mason-org/mason-lspconfig.nvim", -- auto enable lang servers with configs
         "https://github.com/neovim/nvim-lspconfig",
+        "https://github.com/seblyng/roslyn.nvim", -- Roslyn for C# (requires :MasonInstall roslyn)
     })
-    require("mason").setup()
+
+    require("mason").setup({
+        registries = {
+            "github:mason-org/mason-registry",
+            "github:Crashdummyy/mason-registry",
+        },
+    })
     require("mason-lspconfig").setup({
         ensure_installed = { "lua_ls", "marksman" },
     })
