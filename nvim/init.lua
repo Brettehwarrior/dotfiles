@@ -34,9 +34,11 @@ vim.keymap.set("n", "<S-CR>", "mzO<Esc>`z", { desc = "Add new line below current
 -- Code navigation
 vim.keymap.set("n", "<leader>e", function() vim.diagnostic.jump({count=1, float=true, severity=vim.diagnostic.severity.ERROR, }) end, { desc = "Next diagnostic", })
 vim.keymap.set("n", "<leader>E", function() vim.diagnostic.jump({count=1, float=true, }) end, { desc = "Next diagnostic", })
+vim.keymap.set("n", "<leader>k", vim.lsp.buf.definition, { desc = "Go to definition", })
 
 -- Code editing
 vim.keymap.set({ "n", "i", }, "<A-CR>", function() vim.lsp.buf.code_action() end, { desc = "Code action", })
+vim.keymap.set({ "n", }, "<leader>r", vim.lsp.buf.rename, { desc = "Rename symbol", })
 
 --------------------------- PLUGINS --------------------------- 
 
@@ -46,7 +48,8 @@ local function setup_bullets()
 end
 
 
-local function setup_lsp() -- https://github.com/shamone03/.dotfiles
+-- Started from https://github.com/shamone03/.dotfiles
+local function setup_lsp()
     vim.pack.add({
         "https://github.com/mason-org/mason.nvim",           -- install lang servers
         "https://github.com/mason-org/mason-lspconfig.nvim", -- auto enable lang servers with configs
@@ -102,7 +105,9 @@ local function setup_autocomplete()
         },
       },
       keymap = {
-        preset = "super-tab",
+        preset = "enter",
+        ["<Tab>"] = { 'select_next', 'snippet_forward', 'fallback'},
+        ["<S-Tab>"] = { 'select_prev', 'snippet_backward', 'fallback'},
       },
     })
 end
@@ -201,6 +206,14 @@ local function setup_tab_bars()
     })
 end
 
+local function setup_autopairs()
+    vim.pack.add({
+        "https://github.com/windwp/nvim-autopairs",
+    })
+    require("nvim-autopairs").setup({})
+end
+
+
 setup_lsp()
 require("godot")
 setup_bullets()
@@ -208,3 +221,4 @@ setup_autocomplete()
 setup_treesitter()
 setup_picker()
 setup_tab_bars()
+setup_autopairs()
