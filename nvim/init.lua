@@ -36,6 +36,7 @@ vim.keymap.set("n", "<leader>e", function() vim.diagnostic.jump({count=1, float=
 vim.keymap.set("n", "<leader>E", function() vim.diagnostic.jump({count=1, float=true, }) end, { desc = "Next diagnostic", })
 
 -- Code editing
+vim.keymap.set({ "n", "i", }, "<A-CR>", function() vim.lsp.buf.code_action() end, { desc = "Code action", })
 
 --------------------------- PLUGINS --------------------------- 
 
@@ -149,8 +150,8 @@ local function setup_picker()
                 require("telescope.themes").get_dropdown({
                     layout_config = {
                         -- 0.8 means 80% of the screen width. You can also use an absolute character count like 80.
-                        width = 0.3,
-                        height = 0.2,
+                        width = 0.6,
+                        height = 0.4,
                     },
                 }),
             },
@@ -179,12 +180,12 @@ local function setup_tab_bars()
     require("switcher-nvim").setup({
       --[[General]]
       traverse_forwards = {
-        mode = { "n", "i" },
+        mode = { "n" },
         lhs = "H",
         opts = { noremap = true, desc = "Traverse Open Buffers from most recently accessed first" },
       },
       traverse_backwards = {
-        mode = { "n", "i" },
+        mode = { "n" },
         lhs = "L",
         opts = { noremap = true, desc = "Traverse Open Buffers from least recently accessed first" },
       },
