@@ -19,6 +19,8 @@ map Q gq
 set commentary
 set surround
 set youcompleteme
+set quickscope
+set anyobject
 " set peekaboo
 
 " Highlight copied text
@@ -42,6 +44,10 @@ let mapleader=" "
 map <leader>y "+y
 map <leader>d "+d
 map <leader>p "+p
+
+"" Delete without yanking
+nnoremap <BS> "_d
+vnoremap <BS> "_d
 
 "" Paste in insert mode
 inoremap <C-v> <C-o>gP
@@ -76,3 +82,5 @@ inoremap <C-h> <C-o>h
 inoremap <C-l> <C-o>l
 inoremap <C-S-h> <C-o>b
 inoremap <C-S-l> <C-o>w
+inoremap <C-f> <C-o>f
+inoremap <C-S-f> <C-o>F
