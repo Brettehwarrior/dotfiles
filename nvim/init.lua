@@ -20,12 +20,22 @@ vim.keymap.set({"n", "v"}, "<leader>y", "\"+y", { desc = "Copy to system clipboa
 vim.keymap.set({"n", "v"}, "<leader>p", "\"+p", { desc = "Paste from system clipboard", })
 vim.keymap.set({"n", "v"}, "U", "<C-R>", { desc = "Normal redo", })
 
+-- Delete without yank
+vim.keymap.set({"n", "v"}, "<BS>", "\"_d", { desc = "Delete without yank", })
+
 -- Insert mode pleasantries
 vim.keymap.set("i", "<C-BS>", "<C-w>", { desc = "Delete previous word", })
 vim.keymap.set("i", "<C-Z>", "<C-O>u", { desc = "Undo", })
 vim.keymap.set("i", "<C-S-Z>", "<C-O><C-R>", { desc = "Redo", })
 vim.keymap.set("i", "<C-V>", "<C-O>P", { desc = "Paste", })
 vim.keymap.set("i", "<C-S-V>", "<C-O>\"+P", { desc = "Paste from clipboard", })
+
+vim.keymap.set("i", "<C-H>", "<Left>", { desc = "Move left", })
+vim.keymap.set("i", "<C-J>", "<Down>", { desc = "Move down", })
+vim.keymap.set("i", "<C-K>", "<Up>", { desc = "Move up", })
+vim.keymap.set("i", "<C-L>", "<Right>", { desc = "Move right", })
+vim.keymap.set("i", "<C-A-H>", "<C-Left>", { desc = "Move left by word", })
+vim.keymap.set("i", "<C-A-L>", "<C-Right>", { desc = "Move right by word", })
 
 -- Enter/Shift-Enter to add lines in normal mode
 vim.keymap.set("n", "<CR>", "mzo<Esc>`z", { desc = "Add new line below current line", })
