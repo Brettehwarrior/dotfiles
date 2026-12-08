@@ -23,6 +23,7 @@ set quickscope
 set anyobject
 " set peekaboo
 
+
 " Highlight copied text
 Plug 'machakann/vim-highlightedyank'
 " Commentary plugin
@@ -84,3 +85,21 @@ inoremap <C-S-h> <C-o>b
 inoremap <C-S-l> <C-o>w
 inoremap <C-f> <C-o>f
 inoremap <C-S-f> <C-o>F
+
+" EasyMotion (https://github.com/AlexPl292/IdeaVim-EasyMotion)
+Plug 'easymotion/vim-easymotion'
+set easymotion
+nmap <leader><leader>a <Plug>(easymotion-jumptoanywhere)
+xmap <leader><leader>a <Plug>(easymotion-jumptoanywhere)
+nmap <leader><leader>j <Plug>(easymotion-bd-jk)
+xmap <leader><leader>j <Plug>(easymotion-bd-jk)
+nmap <leader><leader>w <Plug>(easymotion-bd-w)
+xmap <leader><leader>w <Plug>(easymotion-bd-w)
+nmap <leader><leader>f <Plug>(easymotion-bd-f)
+xmap <leader><leader>f <Plug>(easymotion-bd-f)
+nmap <leader><leader>W <Plug>(easymotion-bd-W)
+xmap <leader><leader>W <Plug>(easymotion-bd-W)
+nmap <leader><leader>e <Plug>(easymotion-bd-e)
+xmap <leader><leader>e <Plug>(easymotion-bd-e)
+nmap <leader><leader>E <Plug>(easymotion-bd-E)
+xmap <leader><leader>E <Plug>(easymotion-bd-E)
