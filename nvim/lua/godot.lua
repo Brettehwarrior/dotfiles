@@ -1,3 +1,5 @@
+-- Godot Editor External Text Editor Settings:
+-- --server /tmp/godot.pipe --remote-send "<esc>:n {file}<CR>:call cursor({line},{col})<CR>"
 local M = {}
 
 local pipe = "/tmp/godot.pipe"
