@@ -49,6 +49,7 @@ map <leader>p "+p
 "" Delete without yanking
 nnoremap <BS> "_d
 vnoremap <BS> "_d
+nnoremap <BS><BS> "_dd
 nnoremap x "_x
 nnoremap X "_X
 
@@ -70,6 +71,9 @@ map <leader>e <Action>(ReSharperGotoNextErrorInSolution)
 map <leader>k <Action>(GotoDeclaration)
 nmap H <Action>(Back)
 nmap L <Action>(Forward)
+
+"" Code editing
+nmap <leader>r <Action>(RenameElement)
 
 "" Comment line(s) (Not working)
 nnoremap <leader>/ gcc
