@@ -49,6 +49,8 @@ map <leader>p "+p
 "" Delete without yanking
 nnoremap <BS> "_d
 vnoremap <BS> "_d
+nnoremap x "_x
+nnoremap X "_X
 
 "" Paste in insert mode
 inoremap <C-v> <C-o>gP
@@ -93,17 +95,17 @@ inoremap <C-S-f> <C-o>F
 " EasyMotion (https://github.com/AlexPl292/IdeaVim-EasyMotion)
 Plug 'easymotion/vim-easymotion'
 set easymotion
-nmap <leader><leader>a <Plug>(easymotion-jumptoanywhere)
-xmap <leader><leader>a <Plug>(easymotion-jumptoanywhere)
-nmap <leader><leader>j <Plug>(easymotion-bd-jk)
-xmap <leader><leader>j <Plug>(easymotion-bd-jk)
-nmap <leader><leader>w <Plug>(easymotion-bd-w)
-xmap <leader><leader>w <Plug>(easymotion-bd-w)
-nmap <leader><leader>f <Plug>(easymotion-bd-f)
-xmap <leader><leader>f <Plug>(easymotion-bd-f)
-nmap <leader><leader>W <Plug>(easymotion-bd-W)
-xmap <leader><leader>W <Plug>(easymotion-bd-W)
-nmap <leader><leader>e <Plug>(easymotion-bd-e)
-xmap <leader><leader>e <Plug>(easymotion-bd-e)
-nmap <leader><leader>E <Plug>(easymotion-bd-E)
-xmap <leader><leader>E <Plug>(easymotion-bd-E)
+nmap ,a <Plug>(easymotion-jumptoanywhere)
+xmap ,a <Plug>(easymotion-jumptoanywhere)
+nmap ,j <Plug>(easymotion-bd-jk)
+xmap ,j <Plug>(easymotion-bd-jk)
+nmap ,w <Plug>(easymotion-bd-w)
+xmap ,w <Plug>(easymotion-bd-w)
+nmap ,f <Plug>(easymotion-bd-f)
+xmap ,f <Plug>(easymotion-bd-f)
+nmap ,W <Plug>(easymotion-bd-W)
+xmap ,W <Plug>(easymotion-bd-W)
+nmap ,e <Plug>(easymotion-bd-e)
+xmap ,e <Plug>(easymotion-bd-e)
+nmap ,E <Plug>(easymotion-bd-E)
+xmap ,E <Plug>(easymotion-bd-E)
