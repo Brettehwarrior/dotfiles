@@ -63,7 +63,11 @@ map <leader>m <Action>(FileStructurePopup)
 map <leader>g <Action>(SearchEverywhere)
 map <leader>f <Action>(RecentFiles)
 
+"" Code Navigation
 map <leader>e <Action>(ReSharperGotoNextErrorInSolution)
+map <leader>k <Action>(GotoDeclaration)
+nmap H <Action>(Back)
+nmap L <Action>(Forward)
 
 "" Comment line(s) (Not working)
 nnoremap <leader>/ gcc
@@ -77,10 +81,10 @@ nnoremap <S-CR> mzO<Esc>`z
 map U <C-r>
 
 "" Move in insert mode
-inoremap <C-j> <C-o>j
-inoremap <C-k> <C-o>k
-inoremap <C-h> <C-o>h
-inoremap <C-l> <C-o>l
+inoremap <C-j> <Down>
+inoremap <C-k> <Up>
+inoremap <C-h> <Left>
+inoremap <C-l> <Right>
 inoremap <C-S-h> <C-o>b
 inoremap <C-S-l> <C-o>w
 inoremap <C-f> <C-o>f
