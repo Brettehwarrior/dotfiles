@@ -244,8 +244,8 @@ layout {
     // Top and bottom struts will simply add outer gaps in addition to the area occupied by
     // layer-shell panels and regular gaps.
     struts {
-        left 32
-        right 32
+        left 16
+        right 16
         // top 64
         // bottom 64
     }
@@ -259,7 +259,10 @@ layout {
 // This line starts waybar, a commonly used bar for Wayland compositors.
 spawn-at-startup "waybar"
 spawn-at-startup "swaync"
-spawn-sh-at-startup "swaybg -i \"/home/trent/Pictures/Wallpapers/kitty.jpg\" -m fill"
+spawn-at-startup "awww-daemon"
+spawn-at-startup "awww-daemon -n overlay"
+spawn-at-startup "awww img ~/Pictures/Wallpapers/kitty.jpg"
+spawn-sh-at-startup "awww img -n overlay ~/Pictures/Wallpapers/wallhaven-gjoyke.jpg"
 spawn-sh-at-startup "wlsunset -t 4000 -T 4001"
 
 // To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
@@ -371,6 +374,11 @@ window-rule {
     // - host Firefox (app-id is "firefox")
     // - Flatpak Firefox (app-id is "org.mozilla.firefox")
     match app-id=r#"firefox$"# title="^Picture-in-Picture$"
+    open-floating true
+}
+
+window-rule {
+    match app-id="^librewolf$" title="^Picture-in-Picture$"
     open-floating true
 }
 
@@ -711,4 +719,13 @@ cursor {
     xcursor-theme "Bibata-Modern-Classic"
     hide-after-inactive-ms 3000
     hide-when-typing
+}
+
+ layer-rule {
+    // This is for swww; change for other wallpaper tools.
+    // Find the right namespace by running niri msg layers.
+
+    match namespace="^awww-daemonoverlay$"
+    place-within-backdrop true
+
 }
