@@ -10,6 +10,7 @@
     // Choose the order of the modules
     "modules-left": [
         "idle_inhibitor",
+        "custom/waypaper",
         "niri/window"
     ],
     "modules-center": [
@@ -204,5 +205,9 @@
         "return-type": "json",
         "interval": 10,
         "tooltip": true
+    },
+    "custom/waypaper": {
+        "format" : "🖥️",
+        "on-click": "waypaper"
     }
 }
