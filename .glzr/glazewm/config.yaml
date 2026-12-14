@@ -122,16 +122,19 @@ window_behavior:
 
 window_rules:
   # Evil Krita
-  # 1. Float every Krita window by default
   - commands: ["set-floating"]
     match:
       - window_process: { equals: "krita" }
-
-  # 2. Re-tile only the main window, identified by the "(size MiB)" in its title
   - commands: ["set-tiling"]
     match:
       - window_process: { equals: "krita" }
-        window_title: { regex: '\(\d[\d.]* (B|KiB|MiB|GiB)\)' } # NOTE: This may not work if there is no document open!
+        window_title: { regex: '\(\d[\d.]* (B|KiB|MiB|GiB)\)' } # NOTE: This may not work if there is no document open
+
+
+  # - commands: ["set-floating"]
+  #   match:
+  #     - window_process: { equals: "slack" }
+  #       window_title: { regex: '🔊' }
 
   - commands: ['ignore']
     match:
