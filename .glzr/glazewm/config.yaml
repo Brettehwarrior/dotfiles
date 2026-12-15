@@ -131,7 +131,11 @@ window_rules:
       - window_process: { equals: "krita" }
         window_title: { regex: '\(\d[\d.]* (B|KiB|MiB|GiB)\)' } # NOTE: This may not work if there is no document open
       - window_process: { equals: "Unity" }
-        window_title: { regex: "<DX11>$" }
+        window_title: { regex: ">$" } # Main window (ends with '<DX11>' on Windows)
+  - commands: ["ignore"]
+    match:
+      - window_process: { equals: "Unity" }
+        window_class: { equals: "#32770" } # Annoying reloading domain window
 
   # - commands: ["set-floating"]
   #   match:
